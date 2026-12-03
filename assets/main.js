@@ -92,3 +92,76 @@
   });
   sel(tabs[0]);
 })();
+/* Інжик — маскот сайту: ходить за курсором, підказує по розділах */
+(function () {
+  var KEY = "inzhyk-off", off = false;
+  try { off = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+  var el = document.createElement("div");
+  el.className = "inzhyk"; el.setAttribute("aria-hidden", "true");
+  el.innerHTML = '<div class="iz-bubble"></div><button class="iz-x" type="button" tabindex="-1" title="Сховати Інжика">×</button>' +
+    '<svg viewBox="0 0 64 72"><rect class="iz-ant" x="30" y="2" width="4" height="12"/><rect class="iz-tip" x="26" y="0" width="12" height="8"/>' +
+    '<rect class="iz-body" x="6" y="12" width="52" height="46"/><rect class="iz-face" x="14" y="20" width="36" height="24"/>' +
+    '<g class="iz-eyes"><rect x="21" y="27" width="7" height="9"/><rect x="36" y="27" width="7" height="9"/></g>' +
+    '<rect class="iz-mouth" x="27" y="39" width="10" height="2"/><text class="iz-sl" x="12" y="55">//</text>' +
+    '<rect class="iz-leg l" x="16" y="58" width="8" height="12"/><rect class="iz-leg r" x="40" y="58" width="8" height="12"/></svg>';
+  document.body.appendChild(el);
+  var toggle = document.querySelectorAll(".iz-toggle");
+  function setOff(v) { off = v; el.hidden = v; try { localStorage.setItem(KEY, v ? "1" : "0"); } catch (e) {} toggle.forEach(function (b) { b.textContent = v ? "// покликати Інжика" : "// сховати Інжика"; }); }
+  toggle.forEach(function (b) { b.addEventListener("click", function () { setOff(!off); if (!off) say("Я знову тут /(^о^)/"); }); });
+  el.querySelector(".iz-x").addEventListener("click", function (e) { e.stopPropagation(); setOff(true); });
+  setOff(off);
+
+  var bub = el.querySelector(".iz-bubble"), eyes = el.querySelector(".iz-eyes"), tmr;
+  function say(t, ms) { bub.textContent = t; el.classList.add("talk"); clearTimeout(tmr); tmr = setTimeout(function () { el.classList.remove("talk"); }, ms || 4200); }
+  var x = innerWidth - 110, y = innerHeight - 120, tx = x, ty = y, mx = x, my = y, idle = 0, last = Date.now();
+  function park() { tx = innerWidth - 100; ty = innerHeight - 110; }
+  if (coarse || reduce) { el.classList.add("parked"); park(); }
+  document.addEventListener("mousemove", function (e) {
+    if (coarse || reduce) return;
+    mx = e.clientX; my = e.clientY; last = Date.now();
+    tx = Math.min(innerWidth - 80, mx + 34); ty = Math.min(innerHeight - 90, my + 26);
+    var dx = Math.max(-3, Math.min(3, (mx - x) / 60)), dy = Math.max(-2, Math.min(2, (my - y) / 60));
+    eyes.setAttribute("transform", "translate(" + dx + " " + dy + ")");
+  });
+  window.addEventListener("resize", function () { if (coarse || reduce) park(); });
+  el.addEventListener("click", function () { el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); say(["Привіт! Я Інжик /(^о^)/", "Інженерія — це круто!", "До 15.03 встигнемо (ง'̀-'́)ง", "Тицяй картки — вони живі!"][Math.floor(Math.random() * 4)]); });
+  var st = 0;
+  window.addEventListener("scroll", function () { if (coarse || reduce) { el.classList.add("walk"); clearTimeout(st); st = setTimeout(function () { el.classList.remove("walk"); }, 300); } }, { passive: true });
+  (function loop() {
+    var dx = tx - x, dy = ty - y, d = Math.hypot(dx, dy);
+    if (!coarse && !reduce) { x += dx * 0.06; y += dy * 0.06; }
+    else { x = tx; y = ty; }
+    el.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)" + (dx < -2 ? " scaleX(-1)" : "");
+    el.classList.toggle("walk", d > 6 && !coarse && !reduce);
+    el.classList.toggle("idle", Date.now() - last > 2500);
+    requestAnimationFrame(loop);
+  })();
+  var tips = {
+    "top": "Привіт! Я Інжик /(^о^)/ Покажу, що тут цікавого",
+    "kursy": "Наведи на картку курсу — вона оживе",
+    "rozumna-syla": "Наведи на «Розумну силу» — модулі закрутяться",
+    "dlia-koho": "Обери свою роль ↓",
+    "hrafik": "Тисни на етапи графіка — розкажу подробиці",
+    "kroky": "Три кроки — і ліцей у грі!",
+    "partnery": "Обери партнера на схемі",
+    "dokluchytysia": "Обирай картку — і вперед!",
+    "pytannia-upr": "Тут відповіді для директорів",
+    "pytannia-rod": "Питання для учнівства й родин"
+  };
+  var seen = {};
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting || off) return;
+        var id = e.target.id || (e.target.classList.contains("deadline") ? "deadline" : e.target.classList.contains("c-hero") ? "c-hero" : "");
+        if (!id || seen[id]) return; seen[id] = 1;
+        if (id === "deadline") { var d = document.querySelector('[data-cd="d"]'); say("До дедлайну " + (d ? d.textContent : "") + " дн. Не проґав!"); return; }
+        if (id === "c-hero") { say("Тут усе про курс. Програму можна отримати нижче"); return; }
+        if (tips[id]) say(tips[id]);
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll("main section").forEach(function (s) { io.observe(s); });
+  }
+})();
