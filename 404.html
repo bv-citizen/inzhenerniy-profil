@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Сторінку не знайдено — Інженерний профіль</title>
 <meta name="description" content="Готові курси інженерного профілю для ліцеїв: програми з грифом МОН, матеріали до кожного уроку й безкоштовне навчання вчительства. Ліцеї обирають профіль до 15 березня 2027 року, старт — 1 вересня 2027.">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#0e1230">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -19,12 +20,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="preload" href="/assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=20261204">
 </head>
 <body>
+<a class="skip" href="#top">Перейти до змісту</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo-mark" viewBox="295 240 935 425">
 <defs>
 <g>
@@ -382,7 +382,7 @@
         <a href="/pytannia/">Питання</a>
         <a href="/#dokluchytysia">Контакти</a>
       </nav>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Меню"><span></span><span></span><span></span></button><a class="btn green" href="https://forms.gle/myYyPPojRSQ1jhgU7" target="_blank" rel="noopener">Зареєструватися <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Меню"><span></span><span></span><span></span></button><a data-track="registratsiia" class="btn green" href="https://forms.gle/myYyPPojRSQ1jhgU7" target="_blank" rel="noopener">Зареєструватися <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
     </div>
   </div>
   <div class="audbar">
@@ -395,13 +395,15 @@
   </div>
 </header>
 
-<main id="top"><section class="blueprint" style="color:var(--on-navy);min-height:60vh"><div class="wrap"><span class="tag">[ 404 ]</span><h1 style="font-size:clamp(40px,6vw,72px)">Сторінку не знайдено</h1><p class="lead">Можливо, адресу змінено. Почніть з головної.</p><div style="margin-top:32px"><a class="btn green" href="/">На головну <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div></div></section></main><footer>
+<main id="top" tabindex="-1"><section class="blueprint" style="color:var(--on-navy);min-height:60vh"><div class="wrap"><span class="tag">[ 404 ]</span><h1 style="font-size:clamp(40px,6vw,72px)">Сторінку не знайдено</h1><p class="lead">Можливо, адресу змінено. Почніть з головної.</p><div style="margin-top:32px"><a class="btn green" href="/">На головну <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div></div></section></main><footer>
   <div class="wrap">
     <span>// інженерний профіль старшої школи</span>
     <span>під патронатом МОН · разом з МАН і МОУ · за підтримки KOICA · 2026</span>
   </div>
 </footer>
 
-<script src="/assets/main.js"></script>
+<script src="/assets/main.js?v=20261204"></script>
+<!-- Cloudflare Web Analytics: вставте сюди фрагмент з дашборду Cloudflare (Analytics & Logs → Web Analytics), наприклад:
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "…"}'></script> -->
 </body>
 </html>

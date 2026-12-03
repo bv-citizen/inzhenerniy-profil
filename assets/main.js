@@ -1,14 +1,22 @@
 (function () {
   var b = document.querySelector(".burger"), m = document.getElementById("main-menu"); if (!b || !m) return;
   function set(o) { b.setAttribute("aria-expanded", o ? "true" : "false"); document.body.classList.toggle("menu-open", o); }
-  b.addEventListener("click", function () { set(b.getAttribute("aria-expanded") !== "true"); });
+  b.addEventListener("click", function () {
+    var open = b.getAttribute("aria-expanded") !== "true"; set(open);
+    if (open) { var a = m.querySelector("a"); if (a && getComputedStyle(m).display !== "none") a.focus(); }
+  });
   m.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && b.getAttribute("aria-expanded") === "true") { set(false); b.focus(); } });
 })();
 (function () {
   var t = document.getElementById("au-track"); if (!t) return;
   document.querySelectorAll(".au-btn").forEach(function (b) {
     b.addEventListener("click", function () { var c = t.querySelector(".au"); var w = c ? c.getBoundingClientRect().width + 16 : 300; t.scrollBy({ left: w * Number(b.dataset.dir), behavior: "smooth" }); });
+  });
+  t.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault(); var c = t.querySelector(".au"); var w = c ? c.getBoundingClientRect().width + 16 : 300;
+    t.scrollBy({ left: e.key === "ArrowRight" ? w : -w, behavior: "smooth" });
   });
 })();
 (function () {
@@ -23,4 +31,30 @@
     el.querySelector('[data-cd="m"]').textContent = String(m).padStart(2, "0");
   }
   tick(); setInterval(tick, 30000);
+})();
+(function () {
+  document.querySelectorAll(".yt[data-yt]").forEach(function (box) {
+    var a = box.querySelector(".yt-btn"); if (!a) return;
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + box.getAttribute("data-yt") + "?autoplay=1&rel=0";
+      f.title = a.getAttribute("aria-label").replace("Відтворити відео ", "");
+      f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true; f.loading = "lazy";
+      box.innerHTML = ""; box.appendChild(f); f.focus();
+    });
+  });
+})();
+(function () {
+  var egg = document.querySelector(".egg"), hero = document.querySelector(".hero"), note = document.querySelector(".egg-note");
+  if (!egg || !hero) return;
+  function go() { hero.classList.remove("egg-on"); void hero.offsetWidth; hero.classList.add("egg-on"); if (note) note.hidden = false; }
+  egg.addEventListener("click", go);
+  var buf = "";
+  document.addEventListener("keydown", function (e) {
+    if (e.target.closest("input, textarea")) return;
+    buf = (buf + (e.key || "")).slice(-8).toLowerCase();
+    if (buf.indexOf("профіль") !== -1 || buf.indexOf("profil") !== -1) { go(); buf = ""; }
+  });
 })();
