@@ -577,3 +577,16 @@ a.course:hover h3 { color: var(--violet); }
 .course .meta { align-items: center; }
 .course .meta .grif { font-size: 12.5px; }
 .course .more-link { margin-top: auto; padding-top: 8px; }
+/* authors carousel */
+.au-wrap { position: relative; }
+.au-track { list-style: none; margin: 0; padding: 0 0 12px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 220px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--rule-navy) transparent; }
+.au-track:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
+.au { scroll-snap-align: start; background: var(--white); color: var(--ink); padding: 16px 16px 20px; display: flex; flex-direction: column; gap: 6px; }
+.au-ph { aspect-ratio: 1; border: 2px dashed var(--violet); display: grid; place-items: center; margin-bottom: 8px; background-color: #e6e9f2; background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px); background-size: 28px 28px; }
+.au-ph .mono { color: var(--violet); font-size: 13px; }
+.au .cr { font-family: var(--mono); font-size: 12.5px; color: var(--violet); }
+.au .nm { font-weight: 700; font-size: 18px; line-height: 1.25; }
+.au .cd { color: var(--ink-muted); font-size: 14.5px; line-height: 1.45; }
+.au-nav { display: flex; gap: 8px; margin-top: 16px; }
+.au-btn { font-family: var(--mono); font-size: 18px; width: 48px; height: 44px; background: transparent; color: var(--on-navy); border: 1px solid var(--rule-navy); cursor: pointer; }
+.au-btn:hover { background: var(--green); color: var(--navy); border-color: var(--green); }
