@@ -574,3 +574,6 @@ a.course:hover h3 { color: var(--violet); }
 @media (prefers-reduced-motion: reduce) { a.course:hover, a.course:focus-visible { transform: none; } }
 .c-facts span:last-child { background: var(--green); color: var(--navy); border-color: var(--green); }
 .c-facts span:last-child::before { content: "[✓] "; }
+.course .meta { align-items: center; }
+.course .meta .grif { font-size: 12.5px; }
+.course .more-link { margin-top: auto; padding-top: 8px; }
