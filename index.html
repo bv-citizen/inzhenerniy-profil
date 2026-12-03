@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=20261204d">
+<link rel="stylesheet" href="assets/style.css?v=20261204e">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Інженерний профіль", "url": "https://inzhenerniy-profil.beylakh02.workers.dev/", "logo": "https://inzhenerniy-profil.beylakh02.workers.dev/assets/img/apple-touch-icon.png", "description": "Проєкт впровадження інженерного профілю в старшій профільній школі: курси з грифом МОН, матеріали до кожного уроку й навчання вчительства.", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "inzhenernyi@sami.education", "telephone": "+380934187833", "availableLanguage": "uk"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Інженерний профіль", "url": "https://inzhenerniy-profil.beylakh02.workers.dev/", "inLanguage": "uk"}</script>
 </head>
@@ -555,18 +555,34 @@
       <span class="tag">[ партнери ]</span>
       <h2>Партнери проєкту</h2>
       <p class="lead">Ліцеї з інженерним профілем не залишаються сам на сам з новими курсами. Університети, Мала академія наук і бізнес долучаються до роботи з учнівством і вчительством.</p>
+      <p class="tl-hint mono" style="margin:18px 0 0"><span class="slash">//</span>оберіть тип партнера, щоб побачити, як він долучається</p>
     </div>
-    <div class="pgrid">
-      <div class="pcard"><span class="mono">[ університети ]</span><h3>Технічні факультети університетів</h3>
-        <ul><li>Супровід інженерних класів з 10 класу протягом трьох років</li><li>Екскурсії, відкриті заняття й майстер-класи щонайменше раз на квартал</li><li>Лабораторії, відкриті для учнівських проєктів</li><li>Підвищення кваліфікації для вчительства</li></ul></div>
-      <div class="pcard"><span class="mono">[ мала академія наук ]</span><h3>МАН</h3>
-        <ul><li>Конкурси й наукові проєкти для учнівства інженерного профілю з вересня 2027 року</li><li>Знайомство з інженерними компаніями</li><li>Підтримка вчительства, яке веде дослідницькі проєкти</li></ul></div>
-      <div class="pcard"><span class="mono">[ бізнес ]</span><h3>Інженерні компанії й виробництва</h3>
-        <ul><li>Експертний відгук на курси інженерного профілю</li><li>Зустрічі з інженерами й екскурсії на виробництво</li><li>Реальні задачі для учнівських проєктів</li></ul></div>
-      <div class="pcard"><span class="mono">[ коледжі ]</span><h3>Коледжі та заклади профтехосвіти</h3>
-        <ul><li>Лабораторії й майстерні для практичних занять</li><li>Очні лабораторні роботи для ліцеїв, які навчаються дистанційно</li></ul></div>
+    <div class="pnet">
+      <div class="pnet-map">
+        <svg class="pnet-svg" viewBox="0 0 400 400" aria-hidden="true"><line class="pl-line" data-p="uni" x1="200" y1="200" x2="56" y2="56"/><line class="pl-line" data-p="man" x1="200" y1="200" x2="344" y2="56"/><line class="pl-line" data-p="biz" x1="200" y1="200" x2="344" y2="344"/><line class="pl-line" data-p="col" x1="200" y1="200" x2="56" y2="344"/></svg>
+        <div class="pn-core" aria-hidden="true"><span class="mono">ваш</span><b>ліцей</b></div>
+        <div class="pn-tabs" role="tablist" aria-label="Типи партнерів"><button class="pn-node p-tl" type="button" role="tab" id="pt-uni" aria-controls="pp-uni" aria-selected="true" tabindex="0" data-p="uni"><span class="ic" aria-hidden="true"><svg><use href="#i-uni"/></svg></span><span class="pn-l">Університети</span></button><button class="pn-node p-tr" type="button" role="tab" id="pt-man" aria-controls="pp-man" aria-selected="false" tabindex="-1" data-p="man"><span class="ic" aria-hidden="true"><svg><use href="#i-gear"/></svg></span><span class="pn-l">МАН</span></button><button class="pn-node p-br" type="button" role="tab" id="pt-biz" aria-controls="pp-biz" aria-selected="false" tabindex="-1" data-p="biz"><span class="ic" aria-hidden="true"><svg><use href="#i-chart"/></svg></span><span class="pn-l">Бізнес</span></button><button class="pn-node p-bl" type="button" role="tab" id="pt-col" aria-controls="pp-col" aria-selected="false" tabindex="-1" data-p="col"><span class="ic" aria-hidden="true"><svg><use href="#i-chip"/></svg></span><span class="pn-l">Коледжі</span></button></div>
+      </div>
+      <div class="pnet-panels">
+        <div class="pp" role="tabpanel" id="pp-uni" aria-labelledby="pt-uni">
+          <span class="mono">[ університети ]</span><h3>Технічні факультети університетів</h3>
+          <ul><li>Супровід інженерних класів з 10 класу протягом трьох років</li><li>Екскурсії, відкриті заняття й майстер-класи щонайменше раз на квартал</li><li>Лабораторії, відкриті для учнівських проєктів</li><li>Підвищення кваліфікації для вчительства</li></ul>
+          <a data-track="anketa-partnera" class="btn pink" href="https://forms.gle/JZHd6MY9q3uZ9e9f6" target="_blank" rel="noopener">Стати партнером <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        </div><div class="pp" role="tabpanel" id="pp-man" aria-labelledby="pt-man" hidden>
+          <span class="mono">[ ман ]</span><h3>Мала академія наук України</h3>
+          <ul><li>Конкурси й наукові проєкти для учнівства інженерного профілю з вересня 2027 року</li><li>Знайомство з інженерними компаніями</li><li>Підтримка вчительства, яке веде дослідницькі проєкти</li></ul>
+          <p class="pp-ok mono">[✓] вже з нами</p>
+        </div><div class="pp" role="tabpanel" id="pp-biz" aria-labelledby="pt-biz" hidden>
+          <span class="mono">[ бізнес ]</span><h3>Інженерні компанії й виробництва</h3>
+          <ul><li>Експертний відгук на курси інженерного профілю</li><li>Зустрічі з інженерами й екскурсії на виробництво</li><li>Реальні задачі для учнівських проєктів</li></ul>
+          <a data-track="anketa-partnera" class="btn pink" href="https://forms.gle/JZHd6MY9q3uZ9e9f6" target="_blank" rel="noopener">Стати партнером <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        </div><div class="pp" role="tabpanel" id="pp-col" aria-labelledby="pt-col" hidden>
+          <span class="mono">[ коледжі ]</span><h3>Коледжі та заклади профтехосвіти</h3>
+          <ul><li>Лабораторії й майстерні для практичних занять</li><li>Очні лабораторні роботи для ліцеїв, які навчаються дистанційно</li></ul>
+          <a data-track="anketa-partnera" class="btn pink" href="https://forms.gle/JZHd6MY9q3uZ9e9f6" target="_blank" rel="noopener">Стати партнером <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        </div>
+      </div>
     </div>
-    <div class="aud-cta"><a data-track="anketa-partnera" class="btn pink" href="https://forms.gle/JZHd6MY9q3uZ9e9f6" target="_blank" rel="noopener">Стати партнером <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
   </div>
 </section>
 <section id="vidhuky">
@@ -647,7 +663,7 @@
   </div>
 </footer>
 
-<script src="assets/main.js?v=20261204d"></script>
+<script src="assets/main.js?v=20261204e"></script>
 <!-- Cloudflare Web Analytics: вставте сюди фрагмент з дашборду Cloudflare (Analytics & Logs → Web Analytics), наприклад:
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "…"}'></script> -->
 </body>

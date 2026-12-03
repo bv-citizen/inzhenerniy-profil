@@ -70,3 +70,25 @@
     show("1");
   });
 })();
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll(".pn-node")); if (!tabs.length) return;
+  var lines = document.querySelectorAll(".pl-line"), net = document.querySelector(".pnet");
+  function sel(t, focus) {
+    tabs.forEach(function (x) { var on = x === t; x.setAttribute("aria-selected", on ? "true" : "false"); x.tabIndex = on ? 0 : -1; var p = document.getElementById(x.getAttribute("aria-controls")); if (p) p.hidden = !on; });
+    lines.forEach(function (l) { l.classList.toggle("on", l.getAttribute("data-p") === t.getAttribute("data-p")); });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { sel(t); });
+    t.addEventListener("mouseenter", function () { if (net) net.setAttribute("data-hover", t.getAttribute("data-p")); });
+    t.addEventListener("mouseleave", function () { if (net) net.removeAttribute("data-hover"); });
+    t.addEventListener("keydown", function (e) {
+      var k = e.key, n = null;
+      if (k === "ArrowRight" || k === "ArrowDown") n = tabs[(i + 1) % tabs.length];
+      if (k === "ArrowLeft" || k === "ArrowUp") n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (k === "Home") n = tabs[0]; if (k === "End") n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); sel(n, true); }
+    });
+  });
+  sel(tabs[0]);
+})();
