@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мехатроніка та робототехніка ч. 1 — курс інженерного профілю</title>
+<meta name="description" content="Мехатроніка та робототехніка ч. 1: від електричного кола до робота, що бачить і реагує. 70 годин, програма з грифом МОН.">
+<meta name="theme-color" content="#0e1230">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:site_name" content="Інженерний профіль">
+<meta property="og:title" content="Мехатроніка та робототехніка ч. 1 — курс інженерного профілю">
+<meta property="og:description" content="Мехатроніка та робототехніка ч. 1: від електричного кола до робота, що бачить і реагує. 70 годин, програма з грифом МОН.">
+<meta property="og:url" content="https://inzhenernyi-profil.pages.dev/kursy/mekhatronika/">
+<meta property="og:image" content="https://inzhenernyi-profil.pages.dev/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo-mark" viewBox="295 240 935 425">
+<defs>
+<g>
+<g id="glyph-0-0">
+<path d="M 19.421875 -97.078125 L 58.25 -97.078125 L 58.25 -19.421875 L 77.671875 -19.421875 L 77.671875 0 L 38.828125 0 L 38.828125 -77.671875 L 19.421875 -77.671875 Z M 38.828125 -135.921875 L 58.25 -135.921875 L 58.25 -116.5 L 38.828125 -116.5 Z M 38.828125 -135.921875 "/>
+</g>
+<g id="glyph-1-0">
+<path d="M 79.546875 -98.0625 L 98.609375 -98.0625 L 98.609375 0 L 79.546875 0 L 79.546875 -42.140625 L 31.78125 -42.140625 L 31.78125 0 L 12.71875 0 L 12.71875 -98.0625 L 31.78125 -98.0625 L 31.78125 -61.015625 L 79.546875 -61.015625 Z M 79.546875 -98.0625 "/>
+</g>
+<g id="glyph-1-1">
+<path d="M 138.9375 -98.0625 L 108.421875 -49.21875 L 140.5625 0 L 119.140625 0 L 93.34375 -41.40625 L 80.640625 -41.40625 L 80.640625 0 L 63.5625 0 L 63.5625 -41.40625 L 50.84375 -41.40625 L 25.0625 0 L 3.625 0 L 35.78125 -49.21875 L 5.265625 -98.0625 L 26.515625 -98.0625 L 50.84375 -56.65625 L 63.5625 -56.65625 L 63.5625 -98.0625 L 80.640625 -98.0625 L 80.640625 -56.65625 L 93.34375 -56.65625 L 117.6875 -98.0625 Z M 138.9375 -98.0625 "/>
+</g>
+<g id="glyph-1-2">
+<path d="M 26.875 -42.3125 C 27.476562 -34.8125 29.597656 -28.757812 33.234375 -24.15625 C 38.203125 -17.375 45.523438 -13.984375 55.203125 -13.984375 C 67.554688 -13.984375 77.488281 -19.191406 85 -29.609375 L 98.96875 -20.15625 C 89.53125 -4.90625 75.304688 2.71875 56.296875 2.71875 C 48.910156 2.71875 41.859375 1.328125 35.140625 -1.453125 C 28.421875 -4.234375 22.941406 -8.226562 18.703125 -13.4375 C 11.078125 -23 7.265625 -34.5625 7.265625 -48.125 C 7.265625 -62.894531 11.078125 -75.0625 18.703125 -84.625 C 27.660156 -95.40625 39.828125 -100.796875 55.203125 -100.796875 C 70.941406 -100.796875 83.113281 -95.40625 91.71875 -84.625 C 100.550781 -73.726562 104.300781 -59.625 102.96875 -42.3125 Z M 55.203125 -84.078125 C 45.523438 -84.078125 38.203125 -80.691406 33.234375 -73.921875 C 30.203125 -70.046875 28.203125 -65.203125 27.234375 -59.390625 L 83.359375 -59.390625 C 82.148438 -65.316406 80.148438 -70.160156 77.359375 -73.921875 C 72.398438 -80.691406 65.015625 -84.078125 55.203125 -84.078125 Z M 55.203125 -84.078125 "/>
+</g>
+<g id="glyph-1-3">
+<path d="M 94.625 -85.171875 C 102.007812 -75.734375 105.703125 -63.6875 105.703125 -49.03125 C 105.703125 -34.257812 102.007812 -22.273438 94.625 -13.078125 C 86.144531 -2.546875 74.820312 2.71875 60.65625 2.71875 C 48.914062 2.71875 39.289062 -0.609375 31.78125 -7.265625 L 31.78125 43.578125 L 12.71875 43.578125 L 12.71875 -98.0625 L 29.609375 -98.0625 L 29.609375 -88.8125 C 37.835938 -96.800781 48.066406 -100.796875 60.296875 -100.796875 C 74.828125 -100.796875 86.269531 -95.585938 94.625 -85.171875 Z M 79.359375 -24.703125 C 83.472656 -30.265625 85.53125 -38.375 85.53125 -49.03125 C 85.53125 -59.5625 83.414062 -67.734375 79.1875 -73.546875 C 74.582031 -80.210938 67.316406 -83.546875 57.390625 -83.546875 C 48.304688 -83.546875 41.523438 -80.578125 37.046875 -74.640625 C 32.085938 -68.703125 29.609375 -60.164062 29.609375 -49.03125 C 29.609375 -37.894531 32.085938 -29.359375 37.046875 -23.421875 C 42.128906 -17.492188 49.148438 -14.53125 58.109375 -14.53125 C 67.554688 -14.53125 74.640625 -17.921875 79.359375 -24.703125 Z M 79.359375 -24.703125 "/>
+</g>
+<g id="glyph-2-0">
+<path d="M -105.90625 -13.53125 L -98.140625 -24.046875 L -83.546875 -13.28125 L -67.296875 -15.75 L -65.359375 -3.0625 L -87.171875 0.25 Z M -105.90625 -13.53125 "/>
+</g>
+<g id="glyph-3-0">
+<path d="M 25.953125 -54.125 L 78.53125 -39.875 L 74.53125 -25.15625 L 21.953125 -39.40625 Z M 25.953125 -54.125 "/>
+</g>
+<g id="glyph-3-1">
+<path d="M 102.421875 -73.859375 L 120.8125 -68.875 L 95.171875 25.78125 L 76.78125 20.796875 L 87.796875 -19.875 L 41.6875 -32.359375 L 30.671875 8.3125 L 12.28125 3.328125 L 37.921875 -91.328125 L 56.3125 -86.34375 L 46.625 -50.578125 L 92.734375 -38.09375 Z M 102.421875 -73.859375 "/>
+</g>
+<g id="glyph-3-2">
+<path d="M 119.59375 -69.203125 L 93.953125 25.453125 L 75.375 20.421875 L 93.046875 -44.796875 L 28.578125 7.75 L 12.28125 3.328125 L 37.921875 -91.328125 L 56.5 -86.296875 L 39.171875 -22.3125 L 103.296875 -73.625 Z M 119.59375 -69.203125 "/>
+</g>
+</g>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 299.613281 248.972656 L 429.019531 248.972656 L 429.019531 385.027344 L 299.613281 385.027344 Z M 299.613281 248.972656 "/>
+</clipPath>
+<clipPath id="clip-1">
+<path clip-rule="nonzero" d="M 0.613281 0.972656 L 130.019531 0.972656 L 130.019531 137 L 0.613281 137 Z M 0.613281 0.972656 "/>
+</clipPath>
+<clipPath id="clip-2">
+<rect x="0" y="0" width="131" height="138"/>
+</clipPath>
+<g id="source-5" clip-path="url(#clip-2)">
+<g clip-path="url(#clip-1)">
+<path fill-rule="nonzero" fill="var(--lg-bg,#42dd84)" fill-opacity="1" d="M 0.613281 0.972656 L 130.019531 0.972656 L 130.019531 136.949219 L 0.613281 136.949219 Z M 0.613281 0.972656 "/>
+</g>
+</g>
+<clipPath id="clip-3">
+<path clip-rule="nonzero" d="M 362 248 L 516 248 L 516 405 L 362 405 Z M 362 248 "/>
+</clipPath>
+<clipPath id="clip-4">
+<path clip-rule="nonzero" d="M 428.941406 248.972656 L 515.917969 344.789062 L 449.585938 405 L 362.609375 309.183594 Z M 428.941406 248.972656 "/>
+</clipPath>
+<clipPath id="clip-5">
+<path clip-rule="nonzero" d="M 0.398438 0.878906 L 154 0.878906 L 154 157 L 0.398438 157 Z M 0.398438 0.878906 "/>
+</clipPath>
+<clipPath id="clip-6">
+<path clip-rule="nonzero" d="M 66.941406 0.972656 L 153.917969 96.789062 L 87.585938 157 L 0.609375 61.183594 Z M 66.941406 0.972656 "/>
+</clipPath>
+<clipPath id="clip-7">
+<rect x="0" y="0" width="154" height="157"/>
+</clipPath>
+<g id="source-8" clip-path="url(#clip-7)">
+<g clip-path="url(#clip-5)">
+<g clip-path="url(#clip-6)">
+<path fill-rule="nonzero" fill="var(--lg-bg,#42dd84)" fill-opacity="1" d="M 66.941406 0.972656 L 153.964844 96.84375 L 87.632812 157.054688 L 0.609375 61.183594 Z M 66.941406 0.972656 "/>
+</g>
+</g>
+</g>
+<clipPath id="clip-8">
+<path clip-rule="nonzero" d="M 408.480469 295.445312 L 1109.8125 295.445312 L 1109.8125 385.027344 L 408.480469 385.027344 Z M 408.480469 295.445312 "/>
+</clipPath>
+<clipPath id="clip-9">
+<path clip-rule="nonzero" d="M 0.480469 0.445312 L 701.8125 0.445312 L 701.8125 90.027344 L 0.480469 90.027344 Z M 0.480469 0.445312 "/>
+</clipPath>
+<clipPath id="clip-10">
+<rect x="0" y="0" width="702" height="91"/>
+</clipPath>
+<g id="source-11" clip-path="url(#clip-10)">
+<g clip-path="url(#clip-9)">
+<path fill-rule="nonzero" fill="var(--lg-bg,#42dd84)" fill-opacity="1" d="M 0.480469 0.445312 L 701.75 0.445312 L 701.75 90.027344 L 0.480469 90.027344 Z M 0.480469 0.445312 "/>
+</g>
+</g>
+<clipPath id="clip-11">
+<path clip-rule="nonzero" d="M 904 323 L 1110 323 L 1110 556 L 904 556 Z M 904 323 "/>
+</clipPath>
+<clipPath id="clip-12">
+<path clip-rule="nonzero" d="M 1004.253906 323.539062 L 1109.8125 385.25 L 1010.289062 555.476562 L 904.734375 493.765625 Z M 1004.253906 323.539062 "/>
+</clipPath>
+<clipPath id="clip-13">
+<path clip-rule="nonzero" d="M 0.558594 0.519531 L 206 0.519531 L 206 232.601562 L 0.558594 232.601562 Z M 0.558594 0.519531 "/>
+</clipPath>
+<clipPath id="clip-14">
+<path clip-rule="nonzero" d="M 100.253906 0.539062 L 205.8125 62.25 L 106.289062 232.476562 L 0.734375 170.765625 Z M 100.253906 0.539062 "/>
+</clipPath>
+<clipPath id="clip-15">
+<rect x="0" y="0" width="206" height="233"/>
+</clipPath>
+<g id="source-14" clip-path="url(#clip-15)">
+<g clip-path="url(#clip-13)">
+<g clip-path="url(#clip-14)">
+<path fill-rule="nonzero" fill="var(--lg-bg,#42dd84)" fill-opacity="1" d="M 100.253906 0.539062 L 205.8125 62.25 L 106.253906 232.539062 L 0.699219 170.828125 Z M 100.253906 0.539062 "/>
+</g>
+</g>
+</g>
+<clipPath id="clip-16">
+<path clip-rule="nonzero" d="M 586 312 L 972 312 L 972 606 L 586 606 Z M 586 312 "/>
+</clipPath>
+<clipPath id="clip-17">
+<path clip-rule="nonzero" d="M 586.953125 454.714844 L 654.484375 312.917969 L 971.09375 463.703125 L 903.5625 605.5 Z M 586.953125 454.714844 "/>
+</clipPath>
+<clipPath id="clip-18">
+<path clip-rule="nonzero" d="M 0.800781 0.71875 L 385.28125 0.71875 L 385.28125 293.519531 L 0.800781 293.519531 Z M 0.800781 0.71875 "/>
+</clipPath>
+<clipPath id="clip-19">
+<path clip-rule="nonzero" d="M 0.953125 142.714844 L 68.484375 0.917969 L 385.09375 151.703125 L 317.5625 293.5 Z M 0.953125 142.714844 "/>
+</clipPath>
+<clipPath id="clip-20">
+<rect x="0" y="0" width="386" height="294"/>
+</clipPath>
+<g id="source-17" clip-path="url(#clip-20)">
+<g clip-path="url(#clip-18)">
+<g clip-path="url(#clip-19)">
+<path fill-rule="nonzero" fill="var(--lg-bg,#42dd84)" fill-opacity="1" d="M 0.953125 142.714844 L 68.484375 0.917969 L 385.308594 151.808594 L 317.777344 293.601562 Z M 0.953125 142.714844 "/>
+</g>
+</g>
+</g>
+<clipPath id="clip-21">
+<path clip-rule="nonzero" d="M 299 346 L 1052 346 L 1052 493 L 299 493 Z M 299 346 "/>
+</clipPath>
+<clipPath id="clip-22">
+<path clip-rule="nonzero" d="M 305.167969 492.851562 L 299.613281 384.804688 L 1045.523438 346.460938 L 1051.078125 454.507812 Z M 305.167969 492.851562 "/>
+</clipPath>
+<clipPath id="clip-23">
+<path clip-rule="nonzero" d="M 0.519531 0.320312 L 752 0.320312 L 752 146.960938 L 0.519531 146.960938 Z M 0.519531 0.320312 "/>
+</clipPath>
+<clipPath id="clip-24">
+<path clip-rule="nonzero" d="M 6.167969 146.851562 L 0.613281 38.804688 L 746.523438 0.460938 L 752.078125 108.507812 Z M 6.167969 146.851562 "/>
+</clipPath>
+<clipPath id="clip-25">
+<rect x="0" y="0" width="753" height="147"/>
+</clipPath>
+<g id="source-20" clip-path="url(#clip-25)">
+<g clip-path="url(#clip-23)">
+<g clip-path="url(#clip-24)">
+<path fill-rule="nonzero" fill="var(--lg-bg,#42dd84)" fill-opacity="1" d="M 6.167969 146.851562 L 0.613281 38.804688 L 746.394531 0.46875 L 751.949219 108.515625 Z M 6.167969 146.851562 "/>
+</g>
+</g>
+</g>
+<clipPath id="clip-26">
+<path clip-rule="nonzero" d="M 896 458 L 1193 458 L 1193 658 L 896 658 Z M 896 458 "/>
+</clipPath>
+<clipPath id="clip-27">
+<path clip-rule="nonzero" d="M 896.839844 586.625 L 931.691406 458.117188 L 1192.515625 528.847656 L 1157.664062 657.355469 Z M 896.839844 586.625 "/>
+</clipPath>
+<clipPath id="clip-28">
+<path clip-rule="nonzero" d="M 0.640625 0 L 296.558594 0 L 296.558594 199.359375 L 0.640625 199.359375 Z M 0.640625 0 "/>
+</clipPath>
+<clipPath id="clip-29">
+<path clip-rule="nonzero" d="M 0.839844 128.625 L 35.691406 0.117188 L 296.515625 70.847656 L 261.664062 199.355469 Z M 0.839844 128.625 "/>
+</clipPath>
+<clipPath id="clip-30">
+<rect x="0" y="0" width="297" height="200"/>
+</clipPath>
+<g id="source-23" clip-path="url(#clip-30)">
+<g clip-path="url(#clip-28)">
+<g clip-path="url(#clip-29)">
+<path fill-rule="nonzero" fill="var(--lg-bg,#42dd84)" fill-opacity="1" d="M 0.839844 128.625 L 35.691406 0.117188 L 296.71875 70.902344 L 261.871094 199.410156 Z M 0.839844 128.625 "/>
+</g>
+</g>
+</g>
+<clipPath id="clip-31">
+<path clip-rule="nonzero" d="M 1001 291 L 1139 291 L 1139 454 L 1001 454 Z M 1001 291 "/>
+</clipPath>
+<clipPath id="clip-32">
+<path clip-rule="nonzero" d="M 1027.300781 453.96875 L 1001.625 311.074219 L 1112.4375 291.167969 L 1138.109375 434.0625 Z M 1027.300781 453.96875 "/>
+</clipPath>
+<clipPath id="clip-33">
+<path clip-rule="nonzero" d="M 0.519531 0.121094 L 137.320312 0.121094 L 137.320312 163 L 0.519531 163 Z M 0.519531 0.121094 "/>
+</clipPath>
+<clipPath id="clip-34">
+<path clip-rule="nonzero" d="M 26.300781 162.96875 L 0.625 20.074219 L 111.4375 0.167969 L 137.109375 143.0625 Z M 26.300781 162.96875 "/>
+</clipPath>
+<clipPath id="clip-35">
+<rect x="0" y="0" width="138" height="163"/>
+</clipPath>
+<g id="source-26" clip-path="url(#clip-35)">
+<g clip-path="url(#clip-33)">
+<g clip-path="url(#clip-34)">
+<path fill-rule="nonzero" fill="var(--lg-bg,#42dd84)" fill-opacity="1" d="M 26.300781 162.96875 L 0.636719 20.128906 L 111.445312 0.21875 L 137.109375 143.0625 Z M 26.300781 162.96875 "/>
+</g>
+</g>
+</g>
+<clipPath id="clip-36">
+<path clip-rule="nonzero" d="M 362 270 L 1113 270 L 1113 407 L 362 407 Z M 362 270 "/>
+</clipPath>
+<clipPath id="clip-37">
+<path clip-rule="nonzero" d="M 362.609375 386.515625 L 365.785156 270.523438 L 1112.402344 290.96875 L 1109.226562 406.960938 Z M 362.609375 386.515625 "/>
+</clipPath>
+<clipPath id="clip-38">
+<path clip-rule="nonzero" d="M 0.398438 0.480469 L 750.640625 0.480469 L 750.640625 137 L 0.398438 137 Z M 0.398438 0.480469 "/>
+</clipPath>
+<clipPath id="clip-39">
+<path clip-rule="nonzero" d="M 0.609375 116.515625 L 3.785156 0.523438 L 750.402344 20.96875 L 747.226562 136.960938 Z M 0.609375 116.515625 "/>
+</clipPath>
+<clipPath id="clip-40">
+<rect x="0" y="0" width="751" height="137"/>
+</clipPath>
+<g id="source-29" clip-path="url(#clip-40)">
+<g clip-path="url(#clip-38)">
+<g clip-path="url(#clip-39)">
+<path fill-rule="nonzero" fill="var(--lg-bg,#42dd84)" fill-opacity="1" d="M 0.609375 116.515625 L 3.785156 0.523438 L 750.496094 20.96875 L 747.320312 136.964844 Z M 0.609375 116.515625 "/>
+</g>
+</g>
+</g>
+<clipPath id="clip-41">
+<path clip-rule="nonzero" d="M 1003 383 L 1223 383 L 1223 581 L 1003 581 Z M 1003 383 "/>
+</clipPath>
+<clipPath id="clip-42">
+<path clip-rule="nonzero" d="M 1160.738281 580.414062 L 1003.277344 483.527344 L 1064.757812 383.605469 L 1222.222656 480.492188 Z M 1160.738281 580.414062 "/>
+</clipPath>
+<clipPath id="clip-43">
+<path clip-rule="nonzero" d="M 0.199219 0.519531 L 219.320312 0.519531 L 219.320312 197.558594 L 0.199219 197.558594 Z M 0.199219 0.519531 "/>
+</clipPath>
+<clipPath id="clip-44">
+<path clip-rule="nonzero" d="M 157.738281 197.414062 L 0.277344 100.527344 L 61.757812 0.605469 L 219.222656 97.492188 Z M 157.738281 197.414062 "/>
+</clipPath>
+<clipPath id="clip-45">
+<rect x="0" y="0" width="220" height="198"/>
+</clipPath>
+<g id="source-32" clip-path="url(#clip-45)">
+<g clip-path="url(#clip-43)">
+<g clip-path="url(#clip-44)">
+<path fill-rule="nonzero" fill="var(--lg-bg,#42dd84)" fill-opacity="1" d="M 157.738281 197.414062 L 0.4375 100.628906 L 61.917969 0.703125 L 219.222656 97.492188 Z M 157.738281 197.414062 "/>
+</g>
+</g>
+</g>
+<clipPath id="clip-46">
+<rect x="0" y="0" width="80" height="257"/>
+</clipPath>
+<g id="source-35" clip-path="url(#clip-46)">
+<g fill="var(--lg-fg,#0e1230)" fill-opacity="1">
+<use xlink:href="#glyph-0-0" x="0.556973" y="177.622905"/>
+</g>
+</g>
+<clipPath id="clip-47">
+<rect x="0" y="0" width="699" height="242"/>
+</clipPath>
+<g id="source-38" clip-path="url(#clip-47)">
+<g fill="var(--lg-fg,#0e1230)" fill-opacity="1">
+<use xlink:href="#glyph-1-0" x="0.273736" y="186.442094"/>
+</g>
+<g fill="var(--lg-fg,#0e1230)" fill-opacity="1">
+<use xlink:href="#glyph-1-1" x="111.598461" y="186.442094"/>
+</g>
+<g fill="var(--lg-fg,#0e1230)" fill-opacity="1">
+<use xlink:href="#glyph-1-2" x="252.161683" y="186.442094"/>
+</g>
+<g fill="var(--lg-fg,#0e1230)" fill-opacity="1">
+<use xlink:href="#glyph-1-0" x="362.759962" y="186.442094"/>
+</g>
+<g fill="var(--lg-fg,#0e1230)" fill-opacity="1">
+<use xlink:href="#glyph-1-2" x="474.084701" y="186.442094"/>
+</g>
+<g fill="var(--lg-fg,#0e1230)" fill-opacity="1">
+<use xlink:href="#glyph-1-3" x="584.68298" y="186.442094"/>
+</g>
+</g>
+<clipPath id="clip-48">
+<rect x="0" y="0" width="174" height="65"/>
+</clipPath>
+<g id="source-41" clip-path="url(#clip-48)">
+<g fill="var(--lg-fg,#0e1230)" fill-opacity="1">
+<use xlink:href="#glyph-2-0" x="122.184314" y="46.841509"/>
+</g>
+</g>
+<clipPath id="clip-49">
+<rect x="0" y="0" width="458" height="340"/>
+</clipPath>
+<g id="source-44" clip-path="url(#clip-49)">
+<g fill="var(--lg-fg,#0e1230)" fill-opacity="1">
+<use xlink:href="#glyph-3-0" x="15.305926" y="179.375111"/>
+</g>
+<g fill="var(--lg-fg,#0e1230)" fill-opacity="1">
+<use xlink:href="#glyph-3-1" x="88.926146" y="199.322341"/>
+</g>
+<g fill="var(--lg-fg,#0e1230)" fill-opacity="1">
+<use xlink:href="#glyph-3-2" x="196.376602" y="228.435796"/>
+</g>
+<g fill="var(--lg-fg,#0e1230)" fill-opacity="1">
+<use xlink:href="#glyph-3-2" x="302.600053" y="257.216797"/>
+</g>
+</g>
+</defs>
+
+
+<g clip-path="url(#clip-0)">
+<use xlink:href="#source-5" transform="matrix(1, 0, 0, 1, 299, 248)"/>
+</g>
+<g clip-path="url(#clip-3)">
+<g clip-path="url(#clip-4)">
+<use xlink:href="#source-8" transform="matrix(1, 0, 0, 1, 362, 248)"/>
+</g>
+</g>
+<g clip-path="url(#clip-8)">
+<use xlink:href="#source-11" transform="matrix(1, 0, 0, 1, 408, 295)"/>
+</g>
+<g clip-path="url(#clip-11)">
+<g clip-path="url(#clip-12)">
+<use xlink:href="#source-14" transform="matrix(1, 0, 0, 1, 904, 323)"/>
+</g>
+</g>
+<g clip-path="url(#clip-16)">
+<g clip-path="url(#clip-17)">
+<use xlink:href="#source-17" transform="matrix(1, 0, 0, 1, 586, 312)"/>
+</g>
+</g>
+<g clip-path="url(#clip-21)">
+<g clip-path="url(#clip-22)">
+<use xlink:href="#source-20" transform="matrix(1, 0, 0, 1, 299, 346)"/>
+</g>
+</g>
+<g clip-path="url(#clip-26)">
+<g clip-path="url(#clip-27)">
+<use xlink:href="#source-23" transform="matrix(1, 0, 0, 1, 896, 458)"/>
+</g>
+</g>
+<g clip-path="url(#clip-31)">
+<g clip-path="url(#clip-32)">
+<use xlink:href="#source-26" transform="matrix(1, 0, 0, 1, 1001, 291)"/>
+</g>
+</g>
+<g clip-path="url(#clip-36)">
+<g clip-path="url(#clip-37)">
+<use xlink:href="#source-29" transform="matrix(1, 0, 0, 1, 362, 270)"/>
+</g>
+</g>
+<g clip-path="url(#clip-41)">
+<g clip-path="url(#clip-42)">
+<use xlink:href="#source-32" transform="matrix(1, 0, 0, 1, 1003, 383)"/>
+</g>
+</g>
+<use xlink:href="#source-35" transform="matrix(1, 0, 0, 1, 313, 238)"/>
+<use xlink:href="#source-38" transform="matrix(1, 0, 0, 1, 396, 232)"/>
+<use xlink:href="#source-41" transform="matrix(1, 0, 0, 1, 1066, 434)"/>
+<use xlink:href="#source-44" transform="matrix(1, 0, 0, 1, 716, 326)"/>
+</symbol></svg>
+<header class="top">
+  <div class="wrap">
+    <div class="row1">
+      <a class="logo" href="../../" aria-label="Інженерний профіль"><svg viewBox="0 0 935 425"><use href="#logo-mark"/></svg></a>
+      <nav class="menu" aria-label="Розділи">
+        <a href="../../#pro-proiekt">Про проєкт</a>
+        <a href="../../#kursy">Курси</a>
+        <a href="../../#hrafik">Графік</a>
+        <a href="../../#partnery">Партнери</a>
+        <a href="../../#dokluchytysia">Контакти</a>
+      </nav>
+      <a class="btn green" href="https://forms.gle/myYyPPojRSQ1jhgU7" target="_blank" rel="noopener">Зареєструватися <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    </div>
+  </div>
+  <div class="audbar">
+    <div class="wrap">
+      <span class="lbl">// для кого:</span>
+      <a class="c1" href="../../#upravlintsiam">Директорам і управлінням освіти</a>
+      <a class="c2" href="../../#vchyteliam">Вчительству</a>
+      <a class="c3" href="../../#rodynam">Учнівству й родинам</a>
+    </div>
+  </div>
+</header>
+
+
+<main id="top" class="cpage">
+<section class="c-hero blueprint">
+  <div class="wrap">
+    <div>
+      <a class="back mono" href="../../#kursy">← усі курси</a>
+      <span class="tag">[ курс 6 · 70 годин ]</span>
+      <h1>Мехатроніка та робототехніка ч. 1</h1>
+      <p class="sub"><span class="slash">//</span>від електричного кола до робота, що бачить і реагує</p>
+      <div class="c-facts"><span>70 год</span><span>поглиблений рівень</span><span>другий кошик</span><span>гриф МОН</span></div>
+    </div>
+    <div class="c-img"><img src="../../assets/img/mekhatronika.webp" alt="" width="1100" height="700"></div>
+  </div>
+</section>
+<section class="c-body">
+  <div class="wrap">
+    <div class="c-grid">
+      <div class="c-card"><span class="mono">// формат</span><p>2 год/тиждень упродовж 1 року або 1 год/тиждень протягом 2 років</p></div>
+      <div class="c-card"><span class="mono">// обладнання</span><p>Мікроконтролер Arduino Uno або безплатний симулятор Wokwi. 70 % практики.</p></div>
+      <div class="c-card wide"><span class="mono">// зміст · 3 модулів</span><ol class="c-mods"><li>Arduino</li><li>Датчики й двигуни</li><li>ПІД-регулятор</li></ol><p class="mnote">Повний цикл створення мехатронної системи: прототип росте після кожного модуля.</p></div>
+      <div class="c-card"><span class="mono">// особливість</span><p>Має продовження: друга частина додає комп’ютерний зір, ROS 2, карти та кількох роботів.</p></div>
+      <div class="c-card hl"><span class="mono">// підсумковий проєкт</span><p>Робот-кур’єр, маніпулятор-сортувальник, автоматична теплиця.</p></div>
+      
+      <div class="c-card"><span class="mono">// хто може викладати</span><p>інформатика, фізика, технології</p></div>
+      <div class="c-card"><span class="mono">// автори програми</span><ul class="c-auth"><li><b>Андрій Дробін</b><span>к.пед.н., понад 100 праць, 8 статей у Scopus та Web of Science</span></li><li><b>Сергій Бурага</b><span>півфіналіст Global Teacher Prize 2026, його учнівство — призери МАН</span></li></ul></div>
+    </div>
+    <div class="cta-plate">
+      <p><b>Програму й поурочні матеріали надсилаємо після реєстрації на онлайн-презентацію</b> <span class="mono">// вівторок 13:00 — для керівництва ліцеїв і громад, четвер 15:00 — для вчительства</span></p>
+      <div class="plate-btns"><a class="btn green" href="https://forms.gle/myYyPPojRSQ1jhgU7" target="_blank" rel="noopener">Зареєструватися на онлайн-презентацію <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a><a class="btn navy" href="https://docs.google.com/forms/d/105tXG7vv0rskC5FddQ97UHyIo_Z9ZcWHpB3yjeGEqe4/viewform" target="_blank" rel="noopener">Анкета ліцею <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
+    </div>
+    <nav class="pnav" aria-label="Інші курси"><a class="pn prev" href="../../kursy/elektronika/"><span class="mono">← попередній</span>Електроніка і радіотехніка</a><a class="pn next" href="../../kursy/rozumna-syla/"><span class="mono">наступний →</span>Розумна сила</a></nav>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>// інженерний профіль старшої школи</span>
+    <span>під патронатом МОН · разом з МАН і МОУ · за підтримки KOICA · 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
