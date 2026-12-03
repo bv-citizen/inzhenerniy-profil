@@ -855,3 +855,27 @@ main:focus { outline: none; }
 .pp-ok { color: var(--green) !important; }
 @media (max-width: 860px) { .pnet { grid-template-columns: 1fr; } .pnet-map { max-width: 380px; margin-inline: auto; } }
 @media (prefers-reduced-motion: reduce) { .pl-line.on { animation: none; } .pp { animation: none; } }
+/* ---- v20: interactive join cards ---- */
+.join-main .jcard { position: relative; overflow: hidden; padding: 32px; display: flex; flex-direction: column; gap: 12px; text-decoration: none; transition: transform .22s ease, box-shadow .22s ease; isolation: isolate; }
+.join-main .jcard::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s ease; background-image: linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px); background-size: 28px 28px; }
+.join-main .jcard:hover, .join-main .jcard:focus-visible { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(0, 0, 0, .35); }
+.join-main .jcard:hover::before, .join-main .jcard:focus-visible::before { opacity: .07; }
+.join-main .jcard:active { transform: translateY(-2px) scale(.99); }
+.jc-ic { position: absolute; top: 22px; right: 22px; width: 56px; height: 56px; display: grid; place-items: center; background: var(--navy); color: var(--green); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.jc-ic svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; }
+.jcard:hover .jc-ic, .jcard:focus-visible .jc-ic { transform: rotate(-8deg) scale(1.12); }
+.join-main .j0 .jc-ic { color: var(--green); }
+.join-main .j2p .jc-ic { color: var(--pink); }
+.join-main .j3v .jc-ic { background: #fff; color: var(--violet); }
+.join-main .jcard .mono, .join-main .jcard h3 { padding-right: 70px; }
+.join-main .jcard .btn { margin-top: auto; align-self: flex-start; background: var(--navy); color: var(--on-navy); }
+.join-main .jcard .btn svg { transition: transform .22s ease; }
+.join-main .jcard:hover .btn svg, .join-main .jcard:focus-visible .btn svg { transform: translate(3px, -3px); }
+.join-main .jcard:hover .btn { transform: none; }
+.join-main .j1 { background: var(--green); color: var(--navy); }
+.join-main .j0 { background: var(--white); color: var(--navy); }
+.join-main .j2p { background: var(--pink); color: var(--navy); }
+.join-main .j3v { background: var(--violet); color: #fff; }
+.join-main .jcard:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
+.join-main .j2p:focus-visible { outline-color: var(--green); }
+@media (prefers-reduced-motion: reduce) { .join-main .jcard, .jc-ic, .join-main .jcard .btn svg { transition: none; } .join-main .jcard:hover, .jcard:hover .jc-ic { transform: none; } }
