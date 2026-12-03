@@ -114,7 +114,8 @@
   setOff(off);
 
   var bub = el.querySelector(".iz-bubble"), eyes = el.querySelector(".iz-eyes"), tmr;
-  function say(t, ms) { bub.textContent = t; el.classList.add("talk"); clearTimeout(tmr); tmr = setTimeout(function () { el.classList.remove("talk"); }, ms || 4200); }
+  var lastSay = Date.now();
+  function say(t, ms) { lastSay = Date.now(); bub.textContent = t; el.classList.add("talk"); clearTimeout(tmr); tmr = setTimeout(function () { el.classList.remove("talk"); }, ms || 4200); }
   var x = innerWidth - 110, y = innerHeight - 120, tx = x, ty = y, mx = x, my = y, idle = 0, last = Date.now();
   function park() { tx = innerWidth - 100; ty = innerHeight - 110; }
   if (coarse || reduce) { el.classList.add("parked"); park(); }
@@ -164,4 +165,36 @@
     }, { threshold: 0.35 });
     document.querySelectorAll("main section").forEach(function (s) { io.observe(s); });
   }
+  /* час від часу Інжик сам щось каже */
+  var jokes = [
+    "Я на 100% з металу і на 0% з нудьги",
+    "Чому інженери не сваряться? Вони шукають компроміс у допусках",
+    "Мій улюблений напій — машинне мастило. Жартую, кава ☕",
+    "Спробував скласти IKEA без інструкції. Тепер я табуретка",
+    "Мама казала: не стирчи в екрані. Але я ж і є екран",
+    "Паяльник — найкращий друг інженера. А ще Ctrl+Z",
+    "У мене дві швидкості: «думаю» і «вже зробив»",
+    "Креслю план на день: прокинутися, надихнути ліцей, зарядитися 🔋",
+    "Колись я був просто квадратиком. Тепер — квадратик з мрією",
+    "3D-принтер надрукував мені друга. Він трохи пластиковий",
+    "Не баг, а фіча! (ง'̀-'́)ง",
+    "Мій код компілюється з першого разу. Іноді. Раз на рік",
+    "Фізика каже, що я не мушу бігати. Але мені весело!",
+    "Якщо щось не працює — перевір, чи увімкнено в розетку",
+    "Ти ще тут? Круто! Інженери — терплячі люди",
+    "Тихо… я обчислюю сенс життя. Поки що виходить 42",
+    "Підморгую тобі на 50 Гц ;)",
+    "Мене зібрали з любові, болтів і одного синього дроту"
+  ];
+  var jq = jokes.slice().sort(function () { return Math.random() - 0.5; }), ji = 0;
+  (function nextJoke() {
+    setTimeout(function () {
+      if (!off && !document.hidden && !el.classList.contains("talk") && Date.now() - lastSay > 12000) {
+        if (ji >= jq.length) ji = 0;
+        el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop");
+        say(jq[ji++], 5200);
+      }
+      nextJoke();
+    }, 25000 + Math.random() * 20000);
+  })();
 })();
