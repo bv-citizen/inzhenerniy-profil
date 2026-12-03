@@ -58,3 +58,15 @@
     if (buf.indexOf("профіль") !== -1 || buf.indexOf("profil") !== -1) { go(); buf = ""; }
   });
 })();
+(function () {
+  document.querySelectorAll("#hrafik").forEach(function (sec) {
+    var btns = sec.querySelectorAll(".st-btn"), panels = sec.querySelectorAll(".tl-st");
+    function show(n) {
+      panels.forEach(function (p) { p.hidden = p.id !== "st-" + n; });
+      btns.forEach(function (b) { var on = b.getAttribute("data-st") === n; b.classList.toggle("on", on); if (b.hasAttribute("aria-expanded") || b.classList.contains("lane")) b.setAttribute("aria-expanded", on ? "true" : "false"); });
+      sec.querySelector(".tl").setAttribute("data-active", n);
+    }
+    btns.forEach(function (b) { b.addEventListener("click", function () { show(b.getAttribute("data-st")); }); });
+    show("1");
+  });
+})();
