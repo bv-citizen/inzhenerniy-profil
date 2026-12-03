@@ -1,10 +1,10 @@
-document.getElementById("copy-phone").addEventListener("click", function () {
-  var btn = this, el = document.getElementById("phone");
-  function sel() { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
-  function done(ok) { btn.textContent = ok ? "[ скопійовано ]" : "[ номер виділено ]"; setTimeout(function () { btn.textContent = "[ скопіювати ]"; }, 1800); }
-  try { navigator.clipboard.writeText(el.textContent).then(function () { done(true); }, function () { sel(); done(false); }); }
-  catch (e) { sel(); done(false); }
-});
+(function () {
+  var b = document.querySelector(".burger"), m = document.getElementById("main-menu"); if (!b || !m) return;
+  function set(o) { b.setAttribute("aria-expanded", o ? "true" : "false"); document.body.classList.toggle("menu-open", o); }
+  b.addEventListener("click", function () { set(b.getAttribute("aria-expanded") !== "true"); });
+  m.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+})();
 (function () {
   var t = document.getElementById("au-track"); if (!t) return;
   document.querySelectorAll(".au-btn").forEach(function (b) {

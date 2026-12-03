@@ -374,14 +374,14 @@
   <div class="wrap">
     <div class="row1">
       <a class="logo" href="../../" aria-label="Інженерний профіль"><svg viewBox="0 0 935 425"><use href="#logo-mark"/></svg></a>
-      <nav class="menu" aria-label="Розділи">
+      <nav class="menu" id="main-menu" aria-label="Розділи">
         <a href="../../#pro-proiekt">Про проєкт</a>
         <a href="../../#kursy">Курси</a>
         <a href="../../#hrafik">Графік</a>
         <a href="../../#partnery">Партнери</a>
         <a href="../../#dokluchytysia">Контакти</a>
       </nav>
-      <a class="btn green" href="https://forms.gle/myYyPPojRSQ1jhgU7" target="_blank" rel="noopener">Зареєструватися <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Меню"><span></span><span></span><span></span></button><a class="btn green" href="https://forms.gle/myYyPPojRSQ1jhgU7" target="_blank" rel="noopener">Зареєструватися <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
     </div>
   </div>
   <div class="audbar">
@@ -410,6 +410,10 @@
 </section>
 <section class="c-body">
   <div class="wrap">
+    <div class="c-prog">
+      <div><span class="mono">// модельна програма</span><h2>Програма курсу</h2><p>Модельна програма має гриф МОН — її можна одразу вносити до освітньої програми ліцею. Поурочні матеріали надсилаємо після реєстрації на онлайн-презентацію.</p></div>
+      <a class="btn green" data-prog="prykladna-fizyka" href="https://forms.gle/myYyPPojRSQ1jhgU7" target="_blank" rel="noopener">Отримати програму <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    </div>
     <div class="c-grid">
       <div class="c-card"><span class="mono">// формат</span><p>2 год/тиждень упродовж 1 року або 1 год/тиждень протягом 2 років</p></div>
       <div class="c-card"><span class="mono">// обладнання</span><p>Лабораторія не обов’язкова: проєкти можна виконати в симуляції.</p></div>
@@ -435,5 +439,6 @@
   </div>
 </footer>
 
+<script src="../../assets/main.js"></script>
 </body>
 </html>
