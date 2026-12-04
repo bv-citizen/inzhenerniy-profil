@@ -944,3 +944,8 @@ main:focus { outline: none; }
   .acc-on .deadline { padding-block: 28px; }
 }
 .ct-photo { width: 96px; height: 96px; object-fit: cover; display: block; border: 2px solid var(--green); }
+/* v22: логотипи партнерів — рівна сітка 2×2, однаковий візуальний розмір */
+.plogos { grid-template-columns: 1fr 1fr; }
+.plogos .pl, .plogos .pl:last-child:nth-child(even) { grid-column: auto; min-height: 140px; padding: 22px; align-content: center; place-items: center; }
+.plogos .pl img, .plogos .pl img[src$="mou.svg"] { width: 100%; max-width: 250px; height: 70px; max-height: none; object-fit: contain; }
+@media (max-width: 700px) { .plogos .pl, .plogos .pl:last-child:nth-child(even) { min-height: 96px; padding: 14px; } .plogos .pl img, .plogos .pl img[src$="mou.svg"] { height: 48px; } }
