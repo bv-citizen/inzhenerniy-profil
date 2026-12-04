@@ -943,3 +943,4 @@ main:focus { outline: none; }
   .acc-on .dl-r > p:first-child { display: none; }
   .acc-on .deadline { padding-block: 28px; }
 }
+.ct-photo { width: 96px; height: 96px; object-fit: cover; display: block; border: 2px solid var(--green); }
