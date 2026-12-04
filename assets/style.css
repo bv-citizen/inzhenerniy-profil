@@ -914,3 +914,32 @@ main:focus { outline: none; }
 .iz-toggle:hover { color: var(--green); }
 @media (prefers-reduced-motion: reduce) { .inzhyk *, .inzhyk svg { animation: none !important; } }
 @media print { .inzhyk { display: none; } }
+
+/* v21: мобільний акордеон головної */
+.acc-btn { display: none; }
+@media (max-width: 700px) {
+  .acc-on main > section.acc-closed { padding-block: 0; }
+  .acc-on .acc-closed > .wrap > :not(.head), .acc-on .acc-closed .head > :not(.acc-btn) { display: none !important; }
+  .acc-on .acc-closed .head { margin: 0; }
+  .acc-on .acc-btn { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 14px; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 22px 0; }
+  .acc-on section:not(.acc-closed) .acc-btn { position: absolute; top: 0; right: 0; left: 0; padding: 14px 20px; justify-content: flex-end; }
+  .acc-on section:not(.acc-closed) .acc-btn .acc-t { display: none; }
+  .acc-on section:not(.acc-closed) .wrap { position: static; }
+  .acc-on main > section[id] { border-bottom: 1px solid rgba(127, 134, 170, .25); }
+  .acc-t { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+  .acc-l { flex: none; font-size: 13px; padding: 7px 10px; border: 1.5px solid currentColor; color: var(--violet); }
+  .blueprint .acc-l, .dark .acc-l { color: var(--green); }
+  .acc-btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+  section { padding-block: 52px; }
+  .head { margin-bottom: 28px; }
+  h2 { font-size: 30px; }
+  .plogos { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pl { min-height: 0; padding: 14px; }
+  .pl img, .pl.wide img { max-height: 46px; }
+  .pl img[src$="mou.svg"] { max-width: 150px; }
+  .c-thumb { height: 130px; } .c-thumb img { max-height: 112px; }
+  .course { padding-inline: 22px; } .c-thumb { margin-inline: -22px; }
+  .hero .robot { max-width: 300px; }
+  .acc-on .dl-r > p:first-child { display: none; }
+  .acc-on .deadline { padding-block: 28px; }
+}

@@ -92,6 +92,53 @@
   });
   sel(tabs[0]);
 })();
+/* Мобільна версія головної: блоки згорнуті, розгортаються по кліку */
+(function () {
+  var secs = [].slice.call(document.querySelectorAll("main > section[id]")).filter(function (s) {
+    return s.id !== "dokluchytysia" && s.querySelector(":scope > .wrap > .head h2");
+  });
+  if (secs.length < 4) return;
+  var mq = window.matchMedia("(max-width: 700px)"), built = false;
+  function setOpen(s, v) {
+    s.classList.toggle("acc-closed", !v);
+    var b = s.querySelector(".acc-btn");
+    if (b) { b.setAttribute("aria-expanded", v ? "true" : "false"); b.querySelector(".acc-l").textContent = v ? "Згорнути ↑" : "Розгорнути ↓"; }
+  }
+  function build() {
+    if (built) return; built = true;
+    secs.forEach(function (s) {
+      var head = s.querySelector(":scope > .wrap > .head"), h2 = head.querySelector("h2");
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "acc-btn";
+      b.innerHTML = '<span class="acc-t"></span><span class="acc-l mono"></span>';
+      b.querySelector(".acc-t").textContent = h2.textContent;
+      head.appendChild(b);
+      b.addEventListener("click", function () {
+        var open = s.classList.contains("acc-closed");
+        setOpen(s, open);
+        if (open) { s.scrollIntoView({ block: "start", behavior: "smooth" }); document.dispatchEvent(new CustomEvent("acc-open", { detail: s.id })); }
+      });
+    });
+  }
+  function apply() {
+    if (mq.matches) { build(); document.documentElement.classList.add("acc-on"); secs.forEach(function (s) { setOpen(s, false); }); openHash(); }
+    else { document.documentElement.classList.remove("acc-on"); secs.forEach(function (s) { s.classList.remove("acc-closed"); }); }
+  }
+  function openHash() {
+    var id = location.hash.slice(1); if (!id) return;
+    var t = document.getElementById(id); if (!t) return;
+    var s = t.closest("section"); if (s && secs.indexOf(s) > -1) setOpen(s, true);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]'); if (!a || !mq.matches) return;
+    var id = a.getAttribute("href").split("#")[1]; var t = id && document.getElementById(id); if (!t) return;
+    var s = t.closest("section"); if (s && secs.indexOf(s) > -1) setOpen(s, true);
+  }, true);
+  window.addEventListener("hashchange", function () { if (mq.matches) openHash(); });
+  if (mq.addEventListener) mq.addEventListener("change", apply); else mq.addListener(apply);
+  apply();
+})();
+
 /* Інжик — маскот сайту: ходить за курсором, підказує по розділах */
 (function () {
   var KEY = "inzhyk-off", off = false;
@@ -141,18 +188,20 @@
     requestAnimationFrame(loop);
   })();
   var tips = {
-    "top": "Привіт! Я Інжик /(^о^)/ Покажу, що тут цікавого",
-    "kursy": "Наведи на картку курсу — вона оживе",
-    "rozumna-syla": "Наведи на «Розумну силу» — модулі закрутяться",
+    "top": document.documentElement.classList.contains("acc-on") ? "Привіт! Я Інжик /(^о^)/ Тисни «Розгорнути ↓» — і блок відкриється" : "Привіт! Я Інжик /(^о^)/ Покажу, що тут цікавого",
+    "kursy": coarse ? "Тисни на картку — розкажу про курс" : "Наведи на картку курсу — вона оживе",
+    "rozumna-syla": coarse ? "«Розумна сила» — курс для будь-якого профілю" : "Наведи на «Розумну силу» — модулі закрутяться",
     "dlia-koho": "Обери свою роль ↓",
     "hrafik": "Тисни на етапи графіка — розкажу подробиці",
     "kroky": "Три кроки — і ліцей у грі!",
     "partnery": "Обери партнера на схемі",
+    "avtory": "Гортай — тут автори курсів",
     "dokluchytysia": "Обирай картку — і вперед!",
     "pytannia-upr": "Тут відповіді для директорів",
     "pytannia-rod": "Питання для учнівства й родин"
   };
   var seen = {};
+  document.addEventListener("acc-open", function (e) { if (!off && tips[e.detail]) { seen[e.detail] = 1; setTimeout(function () { say(tips[e.detail]); }, 500); } });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (e) {
