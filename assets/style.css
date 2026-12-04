@@ -882,6 +882,8 @@ main:focus { outline: none; }
 /* ---- Інжик ---- */
 .inzhyk { position: fixed; left: 0; top: 0; z-index: 60; width: 56px; height: 64px; pointer-events: none; will-change: transform; }
 .inzhyk[hidden] { display: none; }
+.inzhyk.flip svg { scale: -1 1; }
+.inzhyk.flip .iz-sl { scale: -1 1; transform-box: fill-box; transform-origin: center; }
 .inzhyk svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 8px 12px rgba(14, 18, 48, .35)); }
 .inzhyk.idle, .inzhyk.parked { pointer-events: auto; cursor: pointer; }
 .iz-body { fill: var(--green); }

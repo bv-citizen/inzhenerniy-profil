@@ -134,7 +134,8 @@
     var dx = tx - x, dy = ty - y, d = Math.hypot(dx, dy);
     if (!coarse && !reduce) { x += dx * 0.06; y += dy * 0.06; }
     else { x = tx; y = ty; }
-    el.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)" + (dx < -2 ? " scaleX(-1)" : "");
+    el.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
+    if (dx < -2) el.classList.add("flip"); else if (dx > 2) el.classList.remove("flip");
     el.classList.toggle("walk", d > 6 && !coarse && !reduce);
     el.classList.toggle("idle", Date.now() - last > 2500);
     requestAnimationFrame(loop);
