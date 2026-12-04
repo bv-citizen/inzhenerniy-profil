@@ -569,6 +569,7 @@ img { max-width: 100%; }
 .pl img { display: block; max-width: 100%; height: auto; max-height: 72px; width: auto; justify-self: center; align-self: center; }
 .pl.wide { grid-column: 1 / -1; min-height: 0; }
 .pl.wide img { max-height: 64px; }
+.pl.wide ~ .pl:last-child:nth-child(even) { grid-column: 1 / -1; min-height: 0; }
 .pl img[src$="mou.svg"] { width: 100%; max-width: 240px; max-height: none; }
 @media (max-width: 520px) { .plogos { grid-template-columns: 1fr; } }
 .grif-badge { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin-top: 18px; background: var(--green); color: var(--navy); padding: 10px 16px; font-weight: 600; font-size: 17px; }
