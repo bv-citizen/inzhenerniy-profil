@@ -592,6 +592,7 @@ a.course:hover h3 { color: var(--violet); }
 .au { scroll-snap-align: start; background: var(--white); color: var(--ink); padding: 16px 16px 20px; display: flex; flex-direction: column; gap: 6px; }
 .au-ph { aspect-ratio: 1; border: 2px dashed var(--violet); display: grid; place-items: center; margin-bottom: 8px; background-color: #e6e9f2; background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px); background-size: 28px 28px; }
 .au-ph .mono { color: var(--violet); font-size: 13px; }
+.au-photo { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; display: block; margin-bottom: 8px; }
 .au .cr { font-family: var(--mono); font-size: 12.5px; color: var(--violet); }
 .au .nm { font-weight: 700; font-size: 18px; line-height: 1.25; }
 .au .cd { color: var(--ink-muted); font-size: 14.5px; line-height: 1.45; }
