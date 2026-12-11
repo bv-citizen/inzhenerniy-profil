@@ -1,4 +1,4 @@
-/* Чат-бот «Інженерний профіль»: кнопка й вікно чату. Відповіді дає /api/chat. */
+/* Chat widget: Inzhenernyi profil. Answers come from /api/chat. */
 (function () {
   "use strict";
   if (document.getElementById("ipc")) return;
