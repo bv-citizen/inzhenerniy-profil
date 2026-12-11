@@ -22,7 +22,7 @@
     '<div class="lg" id="ipc-log" aria-live="polite"></div>' +
     '<div class="ch" id="ipc-ch"></div>' +
     '<button type="button" class="mr" id="ipc-mr" hidden>Показати підказки</button>' +
-    '<form id="ipc-f"><textarea id="ipc-q" rows="1" placeholder="Запитайте про курси, терміни, навчання…" aria-label="Ваше питання" maxlength="600"></textarea>' +
+    '<form id="ipc-f"><textarea id="ipc-q" rows="1" placeholder="Ваше питання…" aria-label="Ваше питання" maxlength="600"></textarea>' +
     '<button class="sd" id="ipc-s" type="submit">Надіслати</button></form>' +
     '<div class="nt">Не надсилайте в чат персональні дані. Відповідь може бути неточною: важливе уточнюйте в команди проєкту.</div>' +
     "</section>";
