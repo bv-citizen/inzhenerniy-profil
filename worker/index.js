@@ -9,7 +9,7 @@ const DEFAULT_MODELS = ["@cf/zai-org/glm-4.7-flash", "@cf/meta/llama-4-scout-17b
 const MAX_TURNS = 7;        // останнє питання + до 6 попередніх реплік
 const MAX_CHARS = 600;      // довжина однієї репліки
 const MAX_BODY = 12000;     // байтів у запиті
-const MAX_OUTPUT = 1200;    // токенів у відповіді
+const MAX_OUTPUT = 1800;    // токенів у відповіді
 
 const MSG = {
   busy: "Забагато запитів. Спробуйте за хвилину.",

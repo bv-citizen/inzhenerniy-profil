@@ -82,10 +82,10 @@
     more.textContent = show ? "Сховати підказки" : "Показати підказки";
   });
   openB.addEventListener("click", function () {
-    box.hidden = false; openB.hidden = true; openB.setAttribute("aria-expanded", "true"); q.focus();
+    box.hidden = false; openB.hidden = true; document.documentElement.classList.add("ipc-on"); openB.setAttribute("aria-expanded", "true"); q.focus();
   });
   $("ipc-x").addEventListener("click", function () {
-    box.hidden = true; openB.hidden = false; openB.setAttribute("aria-expanded", "false"); openB.focus();
+    box.hidden = true; openB.hidden = false; document.documentElement.classList.remove("ipc-on"); openB.setAttribute("aria-expanded", "false"); openB.focus();
   });
   f.addEventListener("submit", function (e) { e.preventDefault(); ask(q.value); });
   q.addEventListener("keydown", function (e) {
