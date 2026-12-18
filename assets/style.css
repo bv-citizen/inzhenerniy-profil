@@ -1041,3 +1041,23 @@ main:focus { outline: none; }
 .plans p { font-size: 16px; color: var(--ink-muted); margin-top: 8px; max-width: 70ch; }
 .plans .doc-act { margin-top: 16px; }
 @media (max-width: 640px) { .plans { grid-template-columns: 1fr; padding: 18px; gap: 16px; } .plans .doc-cover { max-width: 160px; } }
+
+/* ===== Перегляд презентації уроку ===== */
+.sl { margin-top: 16px; background: var(--navy); color: var(--on-navy); padding: 22px 28px 24px; }
+.sl-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 14px; }
+.sl-head .mono { font-size: 12.5px; color: var(--green); }
+.sl-head h3 { font-size: 20px; margin-top: 4px; }
+.sl-n { font-size: 14px; color: var(--on-navy-muted) !important; white-space: nowrap; }
+.sl-n b { color: var(--on-navy); font-weight: 500; }
+.sl-track { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; gap: 12px; scrollbar-width: thin; outline: none; }
+.sl-track:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+.sl-track li { flex: 0 0 100%; scroll-snap-align: center; }
+.sl-track img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--navy-2); }
+.sl-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+.sl-btns { display: flex; gap: 8px; }
+.sl-btns button { width: 48px; height: 44px; border: 1px solid var(--rule-navy); background: var(--navy-2); color: var(--on-navy); font-family: var(--mono); font-size: 18px; cursor: pointer; }
+.sl-btns button:hover:not(:disabled) { background: var(--green); color: var(--navy); border-color: var(--green); }
+.sl-btns button:disabled { opacity: .35; cursor: default; }
+.sl .btn.outline { color: var(--on-navy); }
+.ktp-y { font-size: 12.5px; color: var(--violet); margin-top: 10px; letter-spacing: .02em; }
+@media (max-width: 640px) { .sl { padding: 16px; } .sl-head h3 { font-size: 17px; } }
