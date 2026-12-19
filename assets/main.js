@@ -177,14 +177,19 @@
   el.addEventListener("click", function () { el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); say(["Привіт! Я Інжик /(^о^)/", "Інженерія — це круто!", "До 15.03 встигнемо (ง'̀-'́)ง", "Тицяй картки — вони живі!"][Math.floor(Math.random() * 4)]); });
   var st = 0;
   window.addEventListener("scroll", function () { if (coarse || reduce) { el.classList.add("walk"); clearTimeout(st); st = setTimeout(function () { el.classList.remove("walk"); }, 300); } }, { passive: true });
+  // Пишемо в DOM лише коли щось змінилося: на телефонах Інжик стоїть, і кадр щоразу не перераховується.
+  var lastT = "", lastWalk = null, lastIdle = null;
   (function loop() {
     var dx = tx - x, dy = ty - y, d = Math.hypot(dx, dy);
     if (!coarse && !reduce) { x += dx * 0.06; y += dy * 0.06; }
     else { x = tx; y = ty; }
-    el.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
+    var tr = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
+    if (tr !== lastT) { el.style.transform = tr; lastT = tr; }
     if (dx < -2) el.classList.add("flip"); else if (dx > 2) el.classList.remove("flip");
-    el.classList.toggle("walk", d > 6 && !coarse && !reduce);
-    el.classList.toggle("idle", Date.now() - last > 2500);
+    var w = d > 6 && !coarse && !reduce, i = Date.now() - last > 2500;
+    if (w !== lastWalk) { el.classList.toggle("walk", w); lastWalk = w; }
+    if (i !== lastIdle) { el.classList.toggle("idle", i); lastIdle = i; }
+    if (off || ((coarse || reduce) && d < 0.5)) { setTimeout(function () { requestAnimationFrame(loop); }, 250); return; }
     requestAnimationFrame(loop);
   })();
   var tips = {

@@ -36,12 +36,16 @@
   function addText(el, text) {
     text.split(/(https:\/\/[^\s)»"]+|[\w.+-]+@[\w-]+\.[\w.-]+)/g).forEach(function (p) {
       if (/^https:\/\//.test(p) || /^[\w.+-]+@[\w-]+\.[\w.-]+$/.test(p)) {
+        // Розділові знаки в кінці речення не входять у посилання (інакше адреса бита).
+        var tail = (p.match(/[.,;:!?]+$/) || [""])[0];
+        var u = tail ? p.slice(0, -tail.length) : p;
         var a = document.createElement("a");
-        var mail = p.indexOf("@") > 0 && p.indexOf("https://") !== 0;
-        a.href = mail ? "mailto:" + p.replace(/[.,]+$/, "") : p;
-        a.textContent = p;
+        var mail = u.indexOf("@") > 0 && u.indexOf("https://") !== 0;
+        a.href = mail ? "mailto:" + u : u;
+        a.textContent = u;
         if (!mail) { a.target = "_blank"; a.rel = "noopener"; }
         el.appendChild(a);
+        if (tail) el.appendChild(document.createTextNode(tail));
       } else if (p) el.appendChild(document.createTextNode(p));
     });
   }
@@ -87,6 +91,7 @@
   $("ipc-x").addEventListener("click", function () {
     box.hidden = true; openB.hidden = false; document.documentElement.classList.remove("ipc-on"); openB.setAttribute("aria-expanded", "false"); openB.focus();
   });
+  box.addEventListener("keydown", function (e) { if (e.key === "Escape") $("ipc-x").click(); });
   f.addEventListener("submit", function (e) { e.preventDefault(); ask(q.value); });
   q.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(q.value); }
@@ -99,7 +104,11 @@
     bubble("u", text);
     var out = bubble("b wait", "Шукаю відповідь…");
     var messages = hist.slice(-6).concat([{ role: "user", content: text }]);
+    // Якщо модель не відповіла за 90 с, показуємо повідомлення замість вічного «Шукаю відповідь…».
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 90000) : 0;
     fetch("/api/chat", {
+      signal: ctrl ? ctrl.signal : undefined,
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: messages })
@@ -121,6 +130,7 @@
         out.classList.remove("wait"); out.classList.add("err"); render(out, FAIL);
       })
       .then(function () {
+        clearTimeout(timer);
         busy = false; send.disabled = false; log.scrollTop = log.scrollHeight; q.focus();
       });
   }

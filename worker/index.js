@@ -2,7 +2,7 @@
 // Статичні сторінки віддає ASSETS, а POST /api/chat — чат-бот на Workers AI.
 // Бот відповідає лише з бази знань у worker/kb.js (відкриті матеріали проєкту).
 
-import { RULES } from "./kb.js";
+import { RULES, KB } from "./kb.js";
 
 const CONTACT = "inzhenernyi@sami.education";
 const DEFAULT_MODELS = ["@cf/zai-org/glm-4.7-flash", "@cf/meta/llama-4-scout-17b-16e-instruct"];
@@ -10,6 +10,9 @@ const MAX_TURNS = 7;        // останнє питання + до 6 попер
 const MAX_CHARS = 600;      // довжина однієї репліки
 const MAX_BODY = 12000;     // байтів у запиті
 const MAX_OUTPUT = 1800;    // токенів у відповіді
+
+// Посилання, які боту дозволено давати: лише ті, що є в базі знань.
+const ALLOWED_URLS = new Set((KB.match(/https?:\/\/[^\s)»"]+/g) || []).map(normUrl));
 
 const MSG = {
   busy: "Забагато запитів. Спробуйте за хвилину.",
@@ -60,7 +63,7 @@ export async function handleChat(request, env, url) {
         messages: [{ role: "system", content: RULES }, ...messages],
         max_completion_tokens: MAX_OUTPUT,
       });
-      const answer = extractText(out);
+      const answer = cleanAnswer(extractText(out), url.host);
       if (answer) return json({ answer, model });
     } catch (e) {
       const text = String((e && e.message) || e);
@@ -103,6 +106,27 @@ export function extractText(out) {
   t = t.replace(/<think>[\s\S]*?<\/think>/gi, "");
   t = t.replace(/^[\s\S]*<\/think>/i, ""); // якщо відкриваючий тег обрізано
   t = t.replace(/\*\*/g, "").replace(/^#+\s*/gm, "");
+  return t.trim();
+}
+
+function normUrl(u) {
+  return String(u).replace(/[.,;:!?]+$/, "").replace(/\/+$/, "").toLowerCase();
+}
+
+// Прибирає markdown-посилання й списки та посилання, яких немає в базі знань
+// (модель іноді вигадує сторонні сайти).
+export function cleanAnswer(text, siteHost) {
+  const ok = (u) => ALLOWED_URLS.has(normUrl(u)) || (siteHost && safeHost(u) === siteHost);
+  let t = String(text || "");
+  t = t.replace(/\[([^\]\n]{1,200})\]\((https?:\/\/[^\s)]+)\)/g, (m, label, u) =>
+    ok(u) ? u : (/^(https?:\/\/|www\.)/i.test(label.trim()) ? "" : label));
+  t = t.replace(/https?:\/\/[^\s)»"<]+/g, (u) => {
+    const tail = (u.match(/[.,;:!?]+$/) || [""])[0];
+    const core = tail ? u.slice(0, -tail.length) : u;
+    return ok(core) ? u : tail;
+  });
+  t = t.replace(/^[ \t]*[*•-][ \t]+/gm, "— ");
+  t = t.replace(/\(\s*\)/g, "").replace(/ +([,.;:!?])/g, "$1").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n");
   return t.trim();
 }
 

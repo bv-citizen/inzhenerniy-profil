@@ -1061,3 +1061,5 @@ main:focus { outline: none; }
 .sl .btn.outline { color: var(--on-navy); }
 .ktp-y { font-size: 12.5px; color: var(--violet); margin-top: 10px; letter-spacing: .02em; }
 @media (max-width: 640px) { .sl { padding: 16px; } .sl-head h3 { font-size: 17px; } }
+/* Інжик не перекриває відкрите мобільне меню */
+.menu-open .inzhyk { visibility: hidden; }
