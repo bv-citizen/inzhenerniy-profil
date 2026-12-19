@@ -110,7 +110,7 @@ export function extractText(out) {
 }
 
 function normUrl(u) {
-  return String(u).replace(/[.,;:!?]+$/, "").replace(/\/+$/, "").toLowerCase();
+  return String(u).replace(/[?#].*$/, "").replace(/[.,;:!?]+$/, "").replace(/\/+$/, "").toLowerCase();
 }
 
 // Прибирає markdown-посилання й списки та посилання, яких немає в базі знань
@@ -118,14 +118,31 @@ function normUrl(u) {
 export function cleanAnswer(text, siteHost) {
   const ok = (u) => ALLOWED_URLS.has(normUrl(u)) || (siteHost && safeHost(u) === siteHost);
   let t = String(text || "");
-  t = t.replace(/\[([^\]\n]{1,200})\]\((https?:\/\/[^\s)]+)\)/g, (m, label, u) =>
-    ok(u) ? u : (/^(https?:\/\/|www\.)/i.test(label.trim()) ? "" : label));
+  t = t.replace(/\[([^\]\n]{1,200})\]\((https?:\/\/[^\s)]+)\)/g, (m, label, u) => (ok(u) ? u : ""));
   t = t.replace(/https?:\/\/[^\s)»"<]+/g, (u) => {
     const tail = (u.match(/[.,;:!?]+$/) || [""])[0];
     const core = tail ? u.slice(0, -tail.length) : u;
     return ok(core) ? u : tail;
   });
   t = t.replace(/^[ \t]*[*•-][ \t]+/gm, "— ");
+  // Пункти списку, від яких після вилучення посилання лишилася сама назва з двокрапкою,
+  // прибираємо разом зі вступним рядком «…такі сайти:», якщо під ним нічого не лишилося.
+  const lines = t.split("\n");
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    if (/^— .{0,160}:\s*$/.test(l)) continue;
+    if (/:\s*$/.test(l) && !/^—/.test(l)) {
+      let j = i + 1, kept = false, dropped = false;
+      while (j < lines.length && (/^—/.test(lines[j]) || !lines[j].trim())) {
+        if (/^— .{0,160}:\s*$/.test(lines[j])) dropped = true; else if (lines[j].trim()) kept = true;
+        j++;
+      }
+      if (dropped && !kept) continue;
+    }
+    out.push(l);
+  }
+  t = out.join("\n");
   t = t.replace(/\(\s*\)/g, "").replace(/ +([,.;:!?])/g, "$1").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n");
   return t.trim();
 }
